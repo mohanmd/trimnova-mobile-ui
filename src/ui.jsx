@@ -2,7 +2,7 @@ import { createContext, useContext, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Menu, Bell, X, ShieldCheck, Zap, Info, AlertTriangle, CheckCircle2, XCircle, Package, Minus, Plus, ArrowUpRight, Star } from 'lucide-react';
 import { CAT_ICON } from './icons';
-import { catById, vendorById, inr, num } from './data';
+import { catById, vendorById, productImage, inr, num } from './data';
 
 /* Layout context: lets a screen open the drawer and know if a tab bar is shown */
 export const LayoutCtx = createContext({ openDrawer: () => {}, hasTabs: false });
@@ -122,7 +122,8 @@ export const Empty = ({ icon: Icon = Package, title, children }) => (
 export const Thumb = ({ p, size = 92 }) => {
   const cls = catById(p.cat).cls;
   const Icon = CAT_ICON[p.cat];
-  return <div className={`thumb tint-${cls}`} style={{ width: size, height: size }} aria-hidden="true"><Icon size={Math.round(size * 0.4)} strokeWidth={1.5} /></div>;
+  const img = productImage(p);
+  return <div className={`thumb tint-${cls}`} style={{ width: size, height: size }} aria-hidden="true">{img ? <img src={img} alt="" loading="lazy" /> : <Icon size={Math.round(size * 0.4)} strokeWidth={1.5} />}</div>;
 };
 
 export const ProductCard = ({ p }) => {
@@ -133,7 +134,7 @@ export const ProductCard = ({ p }) => {
     <Link to={`/product/${p.id}`} className="gcard">
       <div className={`art tint-${cls}`}>
         {p.insta && <Badge tone="insta" icon={Zap}>Insta</Badge>}
-        <Icon size={54} strokeWidth={1.1} aria-hidden="true" />
+        {productImage(p) ? <img src={productImage(p)} alt={p.name} loading="lazy" /> : <Icon size={54} strokeWidth={1.1} aria-hidden="true" />}
         <span className="go" aria-hidden="true"><ArrowUpRight size={17} /></span>
       </div>
       <div className="body">

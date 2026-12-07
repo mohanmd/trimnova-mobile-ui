@@ -3,7 +3,7 @@ import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import {
   Home, LayoutGrid, ShoppingCart, Package, User, LifeBuoy, ClipboardList, Wallet, BadgeCheck, Store,
   ListChecks, History, Gauge, AlertOctagon, Percent, Ticket, Landmark, Users, Settings, ScrollText, Warehouse, BarChart3,
-  CreditCard, RotateCcw, Receipt, Scale, Truck, Boxes, Zap, Inbox, ShieldAlert, PhoneOff, LogOut, Crown, Sparkles, Bell, MessageSquareQuote,
+  CreditCard, RotateCcw, Receipt, Scale, Truck, Boxes, Zap, Inbox, ShieldAlert, PhoneOff, LogOut, Crown, Sparkles, Bell,
 } from 'lucide-react';
 import { LayoutCtx } from './ui';
 import { useStore, ROLES } from './store';
@@ -18,7 +18,7 @@ const NAV = {
       { to: '/account', label: 'Account', icon: User },
     ],
     groups: [
-      { name: 'Shop', items: [{ to: '/', label: 'Marketplace', icon: Home, end: true }, { to: '/categories', label: 'Categories', icon: LayoutGrid }, { to: '/quote', label: 'Request a quote', icon: MessageSquareQuote }] },
+      { name: 'Shop', items: [{ to: '/', label: 'Marketplace', icon: Home, end: true }, { to: '/categories', label: 'Categories', icon: LayoutGrid }] },
       { name: 'My account', items: [{ to: '/orders', label: 'My orders', icon: Package }, { to: '/cases', label: 'Damage claims', icon: LifeBuoy }, { to: '/notifications', label: 'Notifications', icon: Bell }, { to: '/account', label: 'Profile & addresses', icon: User }] },
     ],
   },

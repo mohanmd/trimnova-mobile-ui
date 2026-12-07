@@ -2,11 +2,11 @@ import { useContext, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   Search, SlidersHorizontal, Zap, Truck, ShieldCheck, ShoppingCart, Package, FileDown, Camera,
-  MapPin, ChevronRight, Bell, LogOut, MessageSquareQuote, Store, Trash2, Clock, LifeBuoy, CreditCard, Smartphone, Landmark, Banknote,
+  MapPin, ChevronRight, Bell, LogOut, Store, Trash2, Clock, LifeBuoy, CreditCard, Smartphone, Landmark, Banknote,
 } from 'lucide-react';
 import {
   CLASSIFICATIONS, CATEGORIES, CERTS, PRODUCTS, ORDERS, CASES, CASE_STEPS, ADDRESSES, NOTIFICATIONS,
-  catById, vendorById, productById, priceFor, inr, num,
+  catById, vendorById, productById, productImage, priceFor, inr, num,
 } from '../data';
 import { CAT_ICON } from '../icons';
 import { useStore, ROLES } from '../store';
@@ -53,7 +53,6 @@ export function Home() {
           return <Link key={c.id} to={`/categories?cat=${c.id}`}><span className={`ic tint-${c.cls}`}><I size={26} strokeWidth={1.6} /></span>{c.name}</Link>;
         })}
       </nav>
-      <Link to="/quote" className="btn secondary block"><MessageSquareQuote size={17} />Request a quote</Link>
 
       <div className="banners">
         <div className="banner">
@@ -189,7 +188,7 @@ export function Product() {
         <button className="btn primary" disabled={!!qtyError || oos} onClick={() => { addToCart(p.id, qty, route); notify('Added to cart'); nav('/cart'); }}><ShoppingCart size={17} />Add to cart</button>
       </>
     }>
-      <div className={`thumb gallery tint-${c.cls}`}>{p.insta && <Badge tone="insta" icon={Zap}>TrimInsta Available</Badge>}<HeroIcon size={120} strokeWidth={0.9} aria-hidden="true" /></div>
+      <div className={`thumb gallery tint-${c.cls}`}>{p.insta && <Badge tone="insta" icon={Zap}>TrimInsta Available</Badge>}{productImage(p) ? <img src={productImage(p)} alt={p.name} /> : <HeroIcon size={120} strokeWidth={0.9} aria-hidden="true" />}</div>
       <div className="stack">
         <div className="small muted">SKU <span className="mono bold">{p.sku}</span> · HSN <span className="mono bold">{p.hsn}</span></div>
         <h1>{p.name}</h1>
@@ -258,7 +257,7 @@ export function Product() {
 
       <Card title="Technical specifications">
         <KV rows={Object.entries(p.specs)} />
-        <div className="row" style={{ marginTop: 12 }}><button className="btn ghost sm"><FileDown size={15} />TDS PDF</button><button className="btn secondary sm">Request sample</button></div>
+        <div className="row" style={{ marginTop: 12 }}><button className="btn ghost sm"><FileDown size={15} />TDS PDF</button></div>
       </Card>
     </Screen>
   );
@@ -543,22 +542,7 @@ export function NewCase() {
   );
 }
 
-/* ---------- Quote, account, notifications ---------- */
-export function Quote() {
-  const { notify } = useStore();
-  const nav = useNavigate();
-  return (
-    <Screen back title="Request a quote" cta={<button className="btn primary block" onClick={() => { notify('Quote request sent to verified suppliers'); nav('/'); }}>Send request</button>}>
-      <p className="lead">Need custom labels or volumes above list tiers? Verified suppliers quote within 24 hours.</p>
-      <Field label="Category"><select className="select">{CATEGORIES.map(c => <option key={c.id}>{c.name}</option>)}</select></Field>
-      <Field label="Specification"><textarea className="textarea" placeholder="Size, material, colours, finish, certifications needed…" /></Field>
-      <Field label="Quantity"><input className="input" inputMode="numeric" placeholder="e.g. 2,00,000 pcs" /></Field>
-      <Field label="Needed by"><input className="input" type="date" /></Field>
-      <Field label="Artwork"><div className="upload">Upload AI, PDF or PNG artwork</div></Field>
-    </Screen>
-  );
-}
-
+/* ---------- Account, notifications ---------- */
 export function Account() {
   const { setRole } = useStore();
   const nav = useNavigate();
@@ -570,7 +554,6 @@ export function Account() {
       <div className="list">
         <ListItem icon={Package} title="My orders" to="/orders" right={<ChevronRight size={18} />} />
         <ListItem icon={LifeBuoy} title="Damage claims" sub="2 cases" to="/cases" right={<ChevronRight size={18} />} />
-        <ListItem icon={MessageSquareQuote} title="Quote requests" to="/quote" right={<ChevronRight size={18} />} />
         <ListItem icon={Bell} title="Notifications" to="/notifications" right={<ChevronRight size={18} />} />
       </div>
       <SectionHead title="Delivery addresses" />

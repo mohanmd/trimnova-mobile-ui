@@ -63,6 +63,10 @@ export const PRODUCTS = [
   { id: 'P-3008', sku: 'TTS-TR-08', hsn: '70139900', name: 'Acrylic Trophy, 8 in, Laser Engraved', cat: 'awards', vendor: 'V-102', unit: 'pcs', moq: 10, step: 5, insta: false, std: 72, stock: 620, certs: [], tiers: tiers(420, 'pcs', [10, 50, 200]), desc: 'Clear acrylic award engraved with name and logo.', specs: { Size: '8 in', Material: 'Clear acrylic' } },
 ];
 
+// Sample product images (one illustration per category). Replace with real photos / API URLs later.
+const PRODUCT_IMAGES = import.meta.glob('./assets/products/*.svg', { eager: true, import: 'default' });
+export const productImage = p => PRODUCT_IMAGES[`./assets/products/${p.cat}.svg`];
+
 export const catById = id => CATEGORIES.find(c => c.id === id);
 export const vendorById = id => VENDORS.find(v => v.id === id);
 export const productById = id => PRODUCTS.find(p => p.id === id);

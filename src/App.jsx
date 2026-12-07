@@ -42,7 +42,6 @@ export default function App() {
                 <Route path="/cases" element={<C.Cases />} />
                 <Route path="/cases/new" element={<C.NewCase />} />
                 <Route path="/cases/:id" element={<C.CaseDetail />} />
-                <Route path="/quote" element={<C.Quote />} />
                 <Route path="/account" element={<C.Account />} />
                 <Route path="/notifications" element={<C.Notifications />} />
               </Route>
