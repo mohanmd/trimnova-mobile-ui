@@ -1,21 +1,20 @@
-import { useMemo, useState } from 'react';
+import { useContext, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
-  Search, SlidersHorizontal, Zap, Truck, ShieldCheck, ShoppingCart, Tag, Scissors, Package, Gem, FileDown, Camera,
+  Search, SlidersHorizontal, Zap, Truck, ShieldCheck, ShoppingCart, Package, FileDown, Camera,
   MapPin, ChevronRight, Bell, LogOut, MessageSquareQuote, Store, Trash2, Clock, LifeBuoy, CreditCard, Smartphone, Landmark, Banknote,
 } from 'lucide-react';
 import {
   CLASSIFICATIONS, CATEGORIES, CERTS, PRODUCTS, ORDERS, CASES, CASE_STEPS, ADDRESSES, NOTIFICATIONS,
   catById, vendorById, productById, priceFor, inr, num,
 } from '../data';
-import { useStore } from '../store';
+import { CAT_ICON } from '../icons';
+import { useStore, ROLES } from '../store';
 import {
-  Screen, SectionHead, Card, Badge, Status, ProductCard, Thumb, KV, Notice, Sheet, Field, Chips, Seg, QtyStepper, Timeline, Empty, ListItem,
+  Screen, SectionHead, Card, Badge, Status, ProductCard, Thumb, KV, Notice, Sheet, Field, Chips, Seg, QtyStepper, Timeline, Empty, ListItem, LayoutCtx,
 } from '../ui';
 
-const CLS_ICON = { labels: Tag, core: Scissors, finishing: Package, embellish: Gem };
-
-const SearchBar = ({ value = '', autoFocus }) => {
+const SearchBar = ({ value = '', autoFocus, onFilter, active }) => {
   const nav = useNavigate();
   const [q, setQ] = useState(value);
   return (
@@ -24,6 +23,9 @@ const SearchBar = ({ value = '', autoFocus }) => {
         <Search size={18} />
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search by product, SKU or HSN" autoFocus={autoFocus} aria-label="Search products" />
       </form>
+      <button type="button" className="search-filter" aria-label="Filters" onClick={onFilter || (() => nav('/categories?filters=1'))}>
+        <SlidersHorizontal size={19} />{active > 0 && <span className="dot">{active}</span>}
+      </button>
     </div>
   );
 };
@@ -35,47 +37,60 @@ const CartButton = () => {
 
 /* ---------- Home ---------- */
 export function Home() {
+  const { openDrawer } = useContext(LayoutCtx);
+  const { who } = ROLES.customer;
   return (
-    <Screen brand bell="/notifications" actions={<CartButton />} search={<SearchBar />}>
-      <div className="hero">
-        <h1>India's Premier <em>Garment Trims</em> Marketplace</h1>
-        <p>Labels, threads, zippers and packaging from verified Indian manufacturers. Tiered bulk pricing, GST invoices per supplier and 6-hour TrimInsta delivery.</p>
-        <div className="row wrap" style={{ marginTop: 14 }}>
-          <Link to="/categories?delivery=insta" className="btn sm" style={{ background: 'var(--insta)', color: '#fff' }}><Zap size={15} />TrimInsta 6-Hour</Link>
-          <Link to="/quote" className="btn sm" style={{ background: 'rgba(255,255,255,.1)', color: '#fff' }}>Request a quote</Link>
+    <Screen bell="/notifications" actions={<CartButton />} search={<SearchBar />} lead={
+      <div className="greet">
+        <button className="avatar" aria-label="Menu" onClick={openDrawer}>{who[0]}</button>
+        <div className="grow"><div className="xs muted">Welcome back</div><div className="who ellipsis">{who}</div></div>
+      </div>
+    }>
+      <nav className="cats" aria-label="Shop by category">
+        <Link to="/categories?delivery=insta"><span className="ic tint-insta"><Zap size={26} strokeWidth={1.6} /></span>TrimInsta 6-Hour</Link>
+        {CATEGORIES.map(c => {
+          const I = CAT_ICON[c.id];
+          return <Link key={c.id} to={`/categories?cat=${c.id}`}><span className={`ic tint-${c.cls}`}><I size={26} strokeWidth={1.6} /></span>{c.name}</Link>;
+        })}
+      </nav>
+      <Link to="/quote" className="btn secondary block"><MessageSquareQuote size={17} />Request a quote</Link>
+
+      <div className="banners">
+        <div className="banner">
+          <Package className="deco" size={170} strokeWidth={1.2} aria-hidden="true" />
+          <h2>Custom Print & Packaging for Your Business</h2>
+          <p>Labels, tags, packaging, bags, apparel and diaries from verified Indian manufacturers. Tiered bulk pricing and GST invoices per supplier.</p>
+          <Link to="/categories" className="btn sm">Shop products</Link>
+        </div>
+        <div className="banner warm">
+          <Zap className="deco" size={170} strokeWidth={1.2} aria-hidden="true" />
+          <h2>TrimInsta 6-Hour delivery</h2>
+          <p>Urgent order? Stock held in 4 hubs. Standard orders dispatch in 48 hours.</p>
+          <Link to="/categories?delivery=insta" className="btn sm"><Zap size={15} />Shop TrimInsta</Link>
         </div>
       </div>
 
-      <div className="kpis">
-        <div className="kpi"><div className="k-value">48 hr</div><div className="k-cap">standard dispatch</div></div>
-        <div className="kpi"><div className="k-value">4 hubs</div><div className="k-cap">TrimInsta 6-hour delivery</div></div>
-      </div>
-
-      <SectionHead title="Shop by classification" to="/categories" />
-      <div className="kpis">
-        {CLASSIFICATIONS.map(c => {
-          const I = CLS_ICON[c.id];
-          return (
-            <Link key={c.id} to={`/categories?cls=${c.id}`} className="kpi">
-              <div className="li-icon" style={{ width: 34, height: 34, borderRadius: 10, background: 'var(--teal-50)', color: 'var(--teal-700)', display: 'grid', placeItems: 'center' }}><I size={17} /></div>
-              <div className="bold" style={{ marginTop: 8, lineHeight: 1.25 }}>{c.name}</div>
-              <div className="k-cap">{num(c.count)} products</div>
-            </Link>
-          );
-        })}
-      </div>
-
-      <SectionHead title="Browse by category" to="/categories" />
-      <div className="chips">
-        {CATEGORIES.map(c => <Link key={c.id} to={`/categories?cat=${c.id}`} className="chip">{c.name}<span className="n">{c.products}</span></Link>)}
-      </div>
+      <SectionHead title="Newly launched" />
+      <div className="prow">{['P-3007', 'P-3008', 'P-2008', 'P-2001'].map(productById).map(p => <ProductCard key={p.id} p={p} />)}</div>
 
       <SectionHead title="Popular with manufacturers" to="/categories" />
-      <div className="stack">{PRODUCTS.slice(0, 5).map(p => <ProductCard key={p.id} p={p} />)}</div>
+      <div className="pgrid">{['P-1001', 'P-3001', 'P-3003', 'P-1004', 'P-3005', 'P-2004'].map(productById).map(p => <ProductCard key={p.id} p={p} />)}</div>
+
+      <SectionHead title="Apparel" to="/categories?cat=apparel" />
+      <div className="pgrid">{PRODUCTS.filter(p => p.cat === 'apparel').map(p => <ProductCard key={p.id} p={p} />)}</div>
+
+      <SectionHead title="Packaging & Bags" to="/categories?cls=pack" />
+      <div className="prow">{PRODUCTS.filter(p => catById(p.cat).cls === 'pack').map(p => <ProductCard key={p.id} p={p} />)}</div>
+
+      <SectionHead title="Drinkware" to="/categories?cat=drinkware" />
+      <div className="pgrid">{PRODUCTS.filter(p => p.cat === 'drinkware').map(p => <ProductCard key={p.id} p={p} />)}</div>
+
+      <SectionHead title="Calendars & Diaries" to="/categories?cat=diaries" />
+      <div className="prow">{PRODUCTS.filter(p => p.cat === 'diaries').map(p => <ProductCard key={p.id} p={p} />)}</div>
 
       <Card>
         <div className="row top">
-          <div className="li-icon" style={{ width: 38, height: 38, borderRadius: 10, background: 'var(--teal-50)', color: 'var(--teal-700)', display: 'grid', placeItems: 'center', flexShrink: 0 }}><ShieldCheck size={18} /></div>
+          <div className="li-icon" style={{ width: 38, height: 38, borderRadius: 10, background: 'var(--brand-50)', color: 'var(--brand-700)', display: 'grid', placeItems: 'center', flexShrink: 0 }}><ShieldCheck size={18} /></div>
           <div><h3>Certified supply chain</h3><p className="small muted" style={{ marginTop: 4 }}>Each supplier's certificates are verified individually. Expired certificates are hidden and block sales automatically.</p></div>
         </div>
         <div className="row wrap" style={{ marginTop: 10 }}>{CERTS.map(c => <Badge key={c} tone="outline">{c}</Badge>)}</div>
@@ -93,7 +108,7 @@ export function Categories() {
   const [delivery, setDelivery] = useState(params.get('delivery') || 'any');
   const [maxMoq, setMaxMoq] = useState('');
   const [sort, setSort] = useState('Relevance');
-  const [filters, setFilters] = useState(false);
+  const [filters, setFilters] = useState(params.get('filters') === '1');
   const q = (params.get('q') || '').toLowerCase();
 
   const results = useMemo(() => {
@@ -116,7 +131,7 @@ export function Categories() {
   const active = [cls !== 'all', cat !== 'all', cert !== 'any', delivery !== 'any', !!maxMoq].filter(Boolean).length;
 
   return (
-    <Screen title={q ? `“${params.get('q')}”` : 'Marketplace'} actions={<CartButton />} search={<SearchBar value={params.get('q') || ''} />}>
+    <Screen title={q ? `“${params.get('q')}”` : 'Marketplace'} actions={<CartButton />} search={<SearchBar value={params.get('q') || ''} onFilter={() => setFilters(true)} active={active} />}>
       <Chips value={cls} onChange={v => { setCls(v); setCat('all'); }} options={[{ value: 'all', label: 'All' }, ...CLASSIFICATIONS.map(c => ({ value: c.id, label: c.name }))]} />
       <div className="row between">
         <span className="small muted">{results.length} results · prices pre-tax</span>
@@ -124,10 +139,9 @@ export function Categories() {
           <select className="select" style={{ height: 34, width: 'auto', fontSize: 13, borderRadius: 999 }} value={sort} onChange={e => setSort(e.target.value)} aria-label="Sort">
             {['Relevance', 'Price: low to high', 'Price: high to low', 'MOQ: lowest first'].map(s => <option key={s}>{s}</option>)}
           </select>
-          <button className="btn ghost sm" onClick={() => setFilters(true)}><SlidersHorizontal size={15} />Filters{active ? ` (${active})` : ''}</button>
         </div>
       </div>
-      {results.length ? <div className="stack">{results.map(p => <ProductCard key={p.id} p={p} />)}</div>
+      {results.length ? <div className="pgrid">{results.map(p => <ProductCard key={p.id} p={p} />)}</div>
         : <Empty icon={Search} title="No products match">Try removing a filter or searching by HSN code.</Empty>}
 
       <Sheet open={filters} onClose={() => setFilters(false)} title="Filters"
@@ -152,6 +166,7 @@ export function Product() {
   const p = productById(id) || PRODUCTS[0];
   const v = vendorById(p.vendor);
   const c = catById(p.cat);
+  const HeroIcon = CAT_ICON[p.cat];
   const { addToCart, notify } = useStore();
   const nav = useNavigate();
   const [qty, setQty] = useState(p.moq);
@@ -174,7 +189,7 @@ export function Product() {
         <button className="btn primary" disabled={!!qtyError || oos} onClick={() => { addToCart(p.id, qty, route); notify('Added to cart'); nav('/cart'); }}><ShoppingCart size={17} />Add to cart</button>
       </>
     }>
-      <div className="thumb gallery">{p.insta && <Badge tone="insta" icon={Zap}>TrimInsta Available</Badge>}{p.name.split(',')[0]}</div>
+      <div className={`thumb gallery tint-${c.cls}`}>{p.insta && <Badge tone="insta" icon={Zap}>TrimInsta Available</Badge>}<HeroIcon size={120} strokeWidth={0.9} aria-hidden="true" /></div>
       <div className="stack">
         <div className="small muted">SKU <span className="mono bold">{p.sku}</span> · HSN <span className="mono bold">{p.hsn}</span></div>
         <h1>{p.name}</h1>
@@ -281,8 +296,8 @@ export function Cart() {
               {lines.map(l => {
                 const err = l.qty < l.prod.moq ? `Min ${num(l.prod.moq)}` : (l.qty - l.prod.moq) % l.prod.step !== 0 ? `Steps of ${num(l.prod.step)}` : null;
                 return (
-                  <div key={l.p} className="row top" style={{ gap: 12 }}>
-                    <Thumb p={l.prod} size={64} font={9} />
+                  <div key={l.p} className="cart-line">
+                    <Thumb p={l.prod} size={68} />
                     <div className="grow stack" style={{ gap: 6 }}>
                       <Link to={`/product/${l.p}`} className="bold small" style={{ color: 'var(--navy-800)' }}>{l.prod.name}</Link>
                       <div className="row"><Badge tone={l.route === 'Insta' ? 'insta' : ''}>{l.route === 'Insta' ? '6-hr Insta' : 'Standard'}</Badge><span className="xs muted">{inr(l.unit)}/{l.prod.unit}</span></div>
@@ -318,7 +333,7 @@ export function Checkout() {
   const vendors = [...new Set(cartLines.map(l => l.prod.vendor))];
   const shipping = vendors.length * 180;
   const total = sub + gst + shipping;
-  const codOk = cartLines.every(l => l.prod.cat !== 'rfid');
+  const codOk = cartLines.every(l => l.p !== 'P-2001');
   const methods = [
     { id: 'upi', label: 'UPI', icon: Smartphone, sub: 'Up to ₹1,00,000 per payment' },
     { id: 'card', label: 'Credit / debit card', icon: CreditCard, sub: 'Visa, Mastercard, RuPay' },
@@ -359,7 +374,7 @@ export function Checkout() {
         {methods.map(m => (
           <label key={m.id} className={`radio-card ${pay === m.id ? 'on' : ''}`} style={m.disabled ? { opacity: .5 } : undefined}>
             <input type="radio" disabled={m.disabled} checked={pay === m.id} onChange={() => setPay(m.id)} />
-            <m.icon size={20} color="var(--teal-700)" />
+            <m.icon size={20} color="var(--brand-700)" />
             <div><div className="bold">{m.label}</div><div className="small muted">{m.sub}</div></div>
           </label>
         ))}

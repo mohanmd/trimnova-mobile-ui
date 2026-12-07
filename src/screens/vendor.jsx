@@ -94,7 +94,7 @@ export function VendorCapabilities() {
   return (
     <Screen title="Capabilities">
       <Card title="Approved categories" right={<button className="btn xs ghost">Request more</button>}>
-        <div className="row wrap">{['Woven & Printed Labels', 'Barcode & Hang Tags', 'Elastic & Webbing'].map(c => <Badge key={c} tone="teal">{c}</Badge>)}</div>
+        <div className="row wrap">{['Labels', 'Tags', 'Bags', 'Apparel'].map(c => <Badge key={c} tone="teal">{c}</Badge>)}</div>
       </Card>
       <Card title="Dispatch">
         <KV rows={[['Pickup address', 'Thane factory · 400604'], ['Daily capacity', '2,50,000 pcs'], ['Normal dispatch', '72 hours'], ['Bulk dispatch (>50k)', '120 hours']]} />
@@ -120,7 +120,7 @@ export function VendorCatalog() {
   const [tab, setTab] = useState('All');
   const items = [
     ...MY.map(p => ({ p, state: STATE[p.id] })),
-    { p: { ...PRODUCTS[1], id: 'D-1', name: 'Cotton Twill Tape, 15 mm', sku: 'NTX-TT-1501' }, state: 'Draft' },
+    { p: { ...PRODUCTS[1], id: 'D-1', name: 'Printed Cotton Neck Label, 15 mm', sku: 'NTX-TT-1501' }, state: 'Draft' },
     { p: { ...PRODUCTS[2], id: 'R-1', name: 'FSC Hang Tag, 400 GSM', sku: 'NTX-HT-4001' }, state: 'Rejected' },
   ];
   const shown = items.filter(i => tab === 'All' || i.state.startsWith(tab) || (tab === 'Pending' && i.state.includes('pending')));
@@ -130,7 +130,7 @@ export function VendorCatalog() {
       <div className="stack">
         {shown.map(({ p, state }) => (
           <Link key={p.id} to={`/vendor/catalog/${p.id}`} className="pcard">
-            <Thumb p={p} size={64} font={9} />
+            <Thumb p={p} size={64} />
             <div className="grow">
               <div className="name">{p.name}</div>
               <div className="xs muted mono">{p.sku}</div>
@@ -182,7 +182,7 @@ export function VendorProductEdit() {
   const p = productById(id);
   const nav = useNavigate();
   const { notify } = useStore();
-  const [cat, setCat] = useState(p?.cat || 'woven');
+  const [cat, setCat] = useState(p?.cat || 'labels');
   const [base, setBase] = useState(p ? vendorBase(p) : 2);
   const [moqOn, setMoqOn] = useState(true);
   const [tiers, setTiers] = useState([{ min: 1000, price: p ? vendorBase(p) : 2 }, { min: 5000, price: p ? +(vendorBase(p) * .89).toFixed(2) : 1.8 }]);
@@ -329,7 +329,7 @@ export function VendorSubscription() {
       <Notice tone="info">Subscriptions improve ranking and spotlight placement for your whole account. There is no bidding or pay-per-click.</Notice>
       {plans.map(p => (
         <Card key={p.name} title={<span className="row"><Crown size={16} />{p.name}</span>} right={p.current ? <Badge tone="green">Current · till 31 Mar 2027</Badge> : <span className="small muted">Price set by Admin</span>}>
-          <div className="stack" style={{ gap: 4 }}>{p.perks.map(x => <div key={x} className="small row"><Check size={14} color="var(--teal-700)" />{x}</div>)}</div>
+          <div className="stack" style={{ gap: 4 }}>{p.perks.map(x => <div key={x} className="small row"><Check size={14} color="var(--brand-700)" />{x}</div>)}</div>
           {!p.current && <button className="btn secondary sm" style={{ marginTop: 10 }}>Request change</button>}
         </Card>
       ))}

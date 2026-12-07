@@ -16,7 +16,7 @@ function Guard() {
 
 function Toast() {
   const { toast } = useStore();
-  return toast ? <div className="toast" role="status"><CheckCircle2 size={18} color="var(--mint)" />{toast}</div> : null;
+  return toast ? <div className="toast" role="status"><CheckCircle2 size={18} color="var(--accent)" />{toast}</div> : null;
 }
 
 export default function App() {

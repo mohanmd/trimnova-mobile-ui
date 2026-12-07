@@ -3,24 +3,23 @@
 
 export const CLASSIFICATIONS = [
   { id: 'labels', name: 'Labels & Tags', count: 614 },
-  { id: 'core', name: 'Core Garment Trims', count: 446 },
-  { id: 'finishing', name: 'Finishing, Packaging & Hardware', count: 240 },
-  { id: 'embellish', name: 'Embellishments, Closures & Safety', count: 618 },
+  { id: 'pack', name: 'Packaging & Bags', count: 358 },
+  { id: 'merch', name: 'Apparel, Drinkware & Gifts', count: 449 },
+  { id: 'office', name: 'Diaries, Stationery & Signage', count: 497 },
 ];
 
 export const CATEGORIES = [
-  { id: 'woven', name: 'Woven & Printed Labels', cls: 'labels', products: 342, commission: 8, gst: 12, attrs: ['Width', 'Height', 'Weave', 'Fold'] },
-  { id: 'rfid', name: 'RFID/NFC Smart Tags', cls: 'labels', products: 58, commission: 6, gst: 18, attrs: ['Chip', 'Frequency', 'Size'] },
-  { id: 'hang', name: 'Barcode & Hang Tags', cls: 'labels', products: 214, commission: 8, gst: 12, attrs: ['GSM', 'Size', 'Finish'] },
-  { id: 'thread', name: 'Sewing Threads', cls: 'core', products: 187, commission: 7, gst: 12, attrs: ['Tex', 'Fibre', 'Cone length'] },
-  { id: 'interlining', name: 'Interlinings & Fusibles', cls: 'core', products: 96, commission: 7, gst: 12, attrs: ['GSM', 'Width', 'Adhesive'] },
-  { id: 'elastic', name: 'Elastic & Webbing', cls: 'core', products: 163, commission: 7, gst: 12, attrs: ['Width', 'Stretch', 'Material'] },
-  { id: 'polybag', name: 'Poly Bags & Garment Covers', cls: 'finishing', products: 121, commission: 5, gst: 18, attrs: ['Size', 'Micron', 'Print'] },
-  { id: 'hanger', name: 'Hangers & Display', cls: 'finishing', products: 74, commission: 6, gst: 18, attrs: ['Size', 'Material'] },
-  { id: 'velcro', name: 'Hook & Loop/Velcro', cls: 'finishing', products: 45, commission: 6, gst: 12, attrs: ['Width', 'Type'] },
-  { id: 'buttons', name: 'Buttons & Studs', cls: 'embellish', products: 298, commission: 9, gst: 18, attrs: ['Size (L)', 'Finish', 'Material'] },
-  { id: 'zippers', name: 'Zippers & Sliders', cls: 'embellish', products: 231, commission: 8, gst: 18, attrs: ['Gauge', 'Length', 'Slider'] },
-  { id: 'sequins', name: 'Sequins & Embellishments', cls: 'embellish', products: 89, commission: 10, gst: 12, attrs: ['Size', 'Colour'] },
+  { id: 'labels', name: 'Labels', cls: 'labels', products: 342, commission: 8, gst: 12, attrs: ['Width', 'Height', 'Material', 'Finish'] },
+  { id: 'tags', name: 'Tags', cls: 'labels', products: 272, commission: 8, gst: 12, attrs: ['GSM', 'Size', 'Finish'] },
+  { id: 'packaging', name: 'Packaging', cls: 'pack', products: 195, commission: 5, gst: 18, attrs: ['Size', 'Material', 'Print'] },
+  { id: 'bags', name: 'Bags', cls: 'pack', products: 163, commission: 6, gst: 18, attrs: ['Size', 'Material', 'Handle'] },
+  { id: 'apparel', name: 'Apparel', cls: 'merch', products: 187, commission: 7, gst: 12, attrs: ['Sizes', 'Fabric', 'GSM'] },
+  { id: 'drinkware', name: 'Drinkware', cls: 'merch', products: 96, commission: 8, gst: 18, attrs: ['Capacity', 'Material', 'Print'] },
+  { id: 'gifts', name: 'Personalised Gifts', cls: 'merch', products: 121, commission: 10, gst: 18, attrs: ['Size', 'Material'] },
+  { id: 'awards', name: 'Awards & Certificates', cls: 'merch', products: 45, commission: 9, gst: 18, attrs: ['Size', 'Material'] },
+  { id: 'diaries', name: 'Calendars & Diaries', cls: 'office', products: 158, commission: 7, gst: 18, attrs: ['Size', 'Pages', 'Binding'] },
+  { id: 'stationery', name: 'Stationery & Stamps', cls: 'office', products: 231, commission: 7, gst: 18, attrs: ['Size', 'Material'] },
+  { id: 'signage', name: 'Signage & Posters', cls: 'office', products: 108, commission: 8, gst: 18, attrs: ['Size', 'Material'] },
 ];
 
 export const CERTS = ['OEKO-TEX', 'GOTS', 'FSC', 'GINETEX', 'REACH'];
@@ -42,18 +41,26 @@ const tiers = (base, unit = 'pcs', q = [1000, 5000, 20000]) => [
 ].map(t => ({ ...t, unit }));
 
 export const PRODUCTS = [
-  { id: 'P-1001', sku: 'NTX-WL-2201', hsn: '58071020', name: 'Woven Damask Main Label, 50 × 20 mm', cat: 'woven', vendor: 'V-101', unit: 'pcs', moq: 1000, step: 500, insta: true, std: 72, stock: 184000, hubStock: 42000, certs: ['GOTS', 'OEKO-TEX'], tiers: tiers(2.62), desc: 'High-density damask woven label with ultrasonic-cut edges. Soft hand-feel, colour-fast to 60 °C wash. Ideal for shirts and premium knits.', specs: { Width: '50 mm', Height: '20 mm', Weave: 'Damask', Fold: 'End fold', Yarn: '50D polyester', 'Wash fastness': 'Grade 4–5' } },
-  { id: 'P-1002', sku: 'NTX-CL-1180', hsn: '58071090', name: 'Printed Satin Care Label with GINETEX Symbols', cat: 'woven', vendor: 'V-101', unit: 'pcs', moq: 2000, step: 1000, insta: false, std: 48, stock: 520000, certs: ['GINETEX', 'OEKO-TEX'], tiers: tiers(0.93, 'pcs', [2000, 10000, 50000]), desc: 'Soft satin care label printed with GINETEX-compliant wash symbols. Variable content per style.', specs: { Width: '30 mm', Material: 'Polyester satin', Print: 'Thermal transfer' } },
-  { id: 'P-1003', sku: 'NTX-HT-3502', hsn: '48219010', name: 'Kraft Paper Hang Tag with Barcode, 350 GSM', cat: 'hang', vendor: 'V-101', unit: 'pcs', moq: 1000, step: 500, insta: false, std: 96, stock: 7800, certs: ['FSC'], tiers: tiers(3.41), desc: 'Recycled kraft hang tag with variable barcode printing and cotton string.', specs: { GSM: '350', Size: '50 × 90 mm', Finish: 'Matte' } },
-  { id: 'P-1004', sku: 'NTX-EL-2504', hsn: '58062000', name: 'Knitted Polyester Elastic, 25 mm', cat: 'elastic', vendor: 'V-101', unit: 'm', moq: 500, step: 100, insta: true, std: 72, stock: 64000, hubStock: 9000, certs: ['OEKO-TEX'], tiers: tiers(7.34, 'm', [500, 2000, 10000]), desc: 'Durable knitted elastic for waistbands and cuffs.', specs: { Width: '25 mm', Stretch: '140%', Material: 'Polyester / rubber' } },
-  { id: 'P-2001', sku: 'TTS-RF-M750', hsn: '85235200', name: 'UHF RFID Hang Tag Inlay, M750 Chip', cat: 'rfid', vendor: 'V-102', unit: 'pcs', moq: 1000, step: 1000, insta: false, std: 120, stock: 96000, certs: ['REACH'], tiers: tiers(19.8), desc: 'UHF RFID inlay for retail inventory, encoded to your EPC range.', specs: { Chip: 'Impinj M750', Frequency: '860–960 MHz', Size: '70 × 15 mm' } },
-  { id: 'P-2003', sku: 'ZK-MZ-5AB18', hsn: '96071910', name: '#5 Metal Zipper, Antique Brass, Auto-lock Slider, 18 cm', cat: 'zippers', vendor: 'V-103', unit: 'pcs', moq: 500, step: 100, insta: true, std: 72, stock: 31000, hubStock: 4000, certs: ['REACH'], tiers: tiers(15.41, 'pcs', [500, 2000, 10000]), desc: 'Antique brass #5 metal zipper with auto-lock slider. Nickel-free.', specs: { Gauge: '#5', Length: '18 cm', Slider: 'Auto-lock' } },
-  { id: 'P-2004', sku: 'AP-PB-1216', hsn: '39232100', name: 'LDPE Garment Poly Bag with Suffocation Warning, 12 × 16"', cat: 'polybag', vendor: 'V-104', unit: 'pcs', moq: 2000, step: 1000, insta: true, std: 48, stock: 250000, hubStock: 60000, certs: [], tiers: tiers(1.89, 'pcs', [2000, 10000, 50000]), desc: 'Self-adhesive LDPE bag with printed suffocation warning.', specs: { Size: '12 × 16 in', Micron: '50', Print: '1 colour' } },
-  { id: 'P-2005', sku: 'AP-HG-17RC', hsn: '39269099', name: 'Recycled Plastic Shirt Hanger with Clips, 17"', cat: 'hanger', vendor: 'V-104', unit: 'pcs', moq: 500, step: 100, insta: false, std: 72, stock: 12000, certs: [], tiers: tiers(7.85, 'pcs', [500, 2000, 10000]), desc: 'Recycled polypropylene hanger with two clips.', specs: { Size: '17 in', Material: 'Recycled PP' } },
-  { id: 'P-2006', sku: 'AF-SB-15AF', hsn: '96062200', name: 'Brass Snap Button, 15 mm, Antique Finish', cat: 'buttons', vendor: 'V-105', unit: 'pcs', moq: 1000, step: 500, insta: false, std: 96, stock: 0, certs: ['REACH'], tiers: tiers(3.94), desc: 'Four-part brass snap button for denim and jackets.', specs: { 'Size (L)': '24L / 15 mm', Finish: 'Antique', Material: 'Brass' } },
-  { id: 'P-2007', sku: 'FR-NW-40', hsn: '56031200', name: 'Non-Woven Fusible Interlining, 40 GSM', cat: 'interlining', vendor: 'V-106', unit: 'm', moq: 200, step: 50, insta: false, std: 72, stock: 18000, certs: ['OEKO-TEX'], tiers: tiers(25.8, 'm', [200, 1000, 5000]), desc: 'Light non-woven fusible for collars and plackets.', specs: { GSM: '40', Width: '100 cm', Adhesive: 'PA dot' } },
-  { id: 'P-2008', sku: 'RX-HL-20SO', hsn: '58061000', name: 'Hook & Loop Tape, 20 mm, Sew-on', cat: 'velcro', vendor: 'V-107', unit: 'm', moq: 250, step: 50, insta: false, std: 72, stock: 9500, certs: [], tiers: tiers(10.15, 'm', [250, 1000, 5000]), desc: 'Nylon hook and loop tape, sew-on.', specs: { Width: '20 mm', Type: 'Sew-on' } },
-  { id: 'P-2009', sku: 'RX-SQ-12HS', hsn: '58109200', name: 'Hand-sewn Sequin Trim, 12 mm', cat: 'sequins', vendor: 'V-107', unit: 'm', moq: 100, step: 25, insta: false, std: 144, stock: 2200, certs: [], tiers: tiers(35.52, 'm', [100, 500, 2000]), desc: 'Hand-sewn sequin trim on mesh tape.', specs: { Size: '12 mm', Colour: 'Gold' } },
+  { id: 'P-1001', sku: 'NTX-WL-2201', hsn: '58071020', name: 'Woven Damask Main Label, 50 × 20 mm', cat: 'labels', vendor: 'V-101', unit: 'pcs', moq: 1000, step: 500, insta: true, std: 72, stock: 184000, hubStock: 42000, certs: ['GOTS', 'OEKO-TEX'], tiers: tiers(2.62), desc: 'High-density damask woven label with ultrasonic-cut edges. Soft hand-feel, colour-fast to 60 °C wash. Ideal for shirts and premium knits.', specs: { Width: '50 mm', Height: '20 mm', Weave: 'Damask', Fold: 'End fold', Yarn: '50D polyester', 'Wash fastness': 'Grade 4–5' } },
+  { id: 'P-1002', sku: 'NTX-CL-1180', hsn: '58071090', name: 'Printed Satin Care Label with GINETEX Symbols', cat: 'labels', vendor: 'V-101', unit: 'pcs', moq: 2000, step: 1000, insta: false, std: 48, stock: 520000, certs: ['GINETEX', 'OEKO-TEX'], tiers: tiers(0.93, 'pcs', [2000, 10000, 50000]), desc: 'Soft satin care label printed with GINETEX-compliant wash symbols. Variable content per style.', specs: { Width: '30 mm', Material: 'Polyester satin', Print: 'Thermal transfer' } },
+  { id: 'P-1003', sku: 'NTX-HT-3502', hsn: '48219010', name: 'Kraft Paper Hang Tag with Barcode, 350 GSM', cat: 'tags', vendor: 'V-101', unit: 'pcs', moq: 1000, step: 500, insta: false, std: 96, stock: 7800, certs: ['FSC'], tiers: tiers(3.41), desc: 'Recycled kraft hang tag with variable barcode printing and cotton string.', specs: { GSM: '350', Size: '50 × 90 mm', Finish: 'Matte' } },
+  { id: 'P-1004', sku: 'NTX-KB-2504', hsn: '48193000', name: 'Kraft Paper Carry Bag, Twisted Handle', cat: 'bags', vendor: 'V-101', unit: 'pcs', moq: 500, step: 100, insta: true, std: 72, stock: 64000, hubStock: 9000, certs: ['FSC'], tiers: tiers(7.34, 'pcs', [500, 2000, 10000]), desc: 'Sturdy kraft carry bag with twisted paper handles and one-colour logo print.', specs: { Size: '10 × 4 × 12 in', Material: 'Kraft paper, 120 GSM', Handle: 'Twisted paper' } },
+  { id: 'P-2001', sku: 'TTS-RF-M750', hsn: '85235200', name: 'UHF RFID Hang Tag Inlay, M750 Chip', cat: 'tags', vendor: 'V-102', unit: 'pcs', moq: 1000, step: 1000, insta: false, std: 120, stock: 96000, certs: ['REACH'], tiers: tiers(19.8), desc: 'UHF RFID inlay for retail inventory, encoded to your EPC range.', specs: { Chip: 'Impinj M750', Frequency: '860–960 MHz', Size: '70 × 15 mm' } },
+  { id: 'P-2003', sku: 'ZK-CP-0608', hsn: '63053900', name: 'Cotton Drawstring Pouch, 6 × 8 in', cat: 'bags', vendor: 'V-103', unit: 'pcs', moq: 500, step: 100, insta: true, std: 72, stock: 31000, hubStock: 4000, certs: ['GOTS'], tiers: tiers(15.41, 'pcs', [500, 2000, 10000]), desc: 'Natural cotton pouch with drawstring closure, printed with your logo.', specs: { Size: '6 × 8 in', Material: 'Cotton', Handle: 'Drawstring' } },
+  { id: 'P-2004', sku: 'AP-PB-1216', hsn: '39232100', name: 'LDPE Garment Poly Bag with Suffocation Warning, 12 × 16"', cat: 'packaging', vendor: 'V-104', unit: 'pcs', moq: 2000, step: 1000, insta: true, std: 48, stock: 250000, hubStock: 60000, certs: [], tiers: tiers(1.89, 'pcs', [2000, 10000, 50000]), desc: 'Self-adhesive LDPE bag with printed suffocation warning.', specs: { Size: '12 × 16 in', Micron: '50', Print: '1 colour' } },
+  { id: 'P-2005', sku: 'AP-MB-0862', hsn: '48191010', name: 'Corrugated Mailer Box, 8 × 6 × 2 in', cat: 'packaging', vendor: 'V-104', unit: 'pcs', moq: 500, step: 100, insta: false, std: 72, stock: 12000, certs: [], tiers: tiers(7.85, 'pcs', [500, 2000, 10000]), desc: 'Die-cut self-locking mailer box for e-commerce shipments.', specs: { Size: '8 × 6 × 2 in', Material: '3-ply corrugated', Print: '1 colour' } },
+  { id: 'P-2006', sku: 'AF-ST-50GL', hsn: '48211020', name: 'Die-cut Brand Sticker, 50 mm, Gloss', cat: 'labels', vendor: 'V-105', unit: 'pcs', moq: 1000, step: 500, insta: false, std: 96, stock: 0, certs: ['REACH'], tiers: tiers(3.94), desc: 'Self-adhesive die-cut sticker for packaging and products.', specs: { Width: '50 mm', Height: '50 mm', Material: 'Vinyl', Finish: 'Gloss' } },
+  { id: 'P-2007', sku: 'FR-NB-A6', hsn: '48201020', name: 'Ruled Pocket Notebook, A6', cat: 'diaries', vendor: 'V-106', unit: 'pcs', moq: 200, step: 50, insta: false, std: 72, stock: 18000, certs: ['FSC'], tiers: tiers(25.8, 'pcs', [200, 1000, 5000]), desc: 'Soft-cover A6 ruled notebook with printed cover.', specs: { Size: 'A6', Pages: '80', Binding: 'Perfect bound' } },
+  { id: 'P-2008', sku: 'RX-BP-01BL', hsn: '96081019', name: 'Printed Ball Pen, Blue Ink', cat: 'stationery', vendor: 'V-107', unit: 'pcs', moq: 250, step: 50, insta: false, std: 72, stock: 9500, certs: [], tiers: tiers(10.15, 'pcs', [250, 1000, 5000]), desc: 'Retractable ball pen with one-colour logo print.', specs: { Size: '14 cm', Material: 'ABS plastic' } },
+  { id: 'P-2009', sku: 'RX-LB-25EN', hsn: '71179090', name: 'Enamel Lapel Badge, 25 mm', cat: 'gifts', vendor: 'V-107', unit: 'pcs', moq: 100, step: 25, insta: false, std: 144, stock: 2200, certs: [], tiers: tiers(35.52, 'pcs', [100, 500, 2000]), desc: 'Soft enamel badge with your logo and butterfly clutch.', specs: { Size: '25 mm', Material: 'Zinc alloy' } },
+  { id: 'P-3001', sku: 'NTX-TS-180', hsn: '61091000', name: 'Cotton Round Neck T-shirt, 180 GSM', cat: 'apparel', vendor: 'V-101', unit: 'pcs', moq: 100, step: 50, insta: true, std: 72, stock: 12000, hubStock: 2400, certs: ['OEKO-TEX'], tiers: tiers(189, 'pcs', [100, 500, 2000]), desc: 'Bio-washed cotton T-shirt ready for logo print.', specs: { Sizes: 'S–XXL', Fabric: 'Combed cotton', GSM: '180' } },
+  { id: 'P-3002', sku: 'AP-PT-220', hsn: '61051010', name: 'Polo T-shirt with Embroidered Logo', cat: 'apparel', vendor: 'V-104', unit: 'pcs', moq: 50, step: 25, insta: false, std: 72, stock: 4200, certs: [], tiers: tiers(329, 'pcs', [50, 250, 1000]), desc: 'Cotton pique polo with chest embroidery.', specs: { Sizes: 'S–XXL', Fabric: 'Cotton pique', GSM: '220' } },
+  { id: 'P-3003', sku: 'TTS-MG-330', hsn: '69111011', name: 'White Ceramic Photo Mug, 330 ml', cat: 'drinkware', vendor: 'V-102', unit: 'pcs', moq: 100, step: 50, insta: true, std: 72, stock: 8600, hubStock: 1720, certs: [], tiers: tiers(119, 'pcs', [100, 500, 2000]), desc: 'Full-wrap printed ceramic mug.', specs: { Capacity: '330 ml', Material: 'Ceramic', Print: 'Sublimation' } },
+  { id: 'P-3004', sku: 'ZK-SB-750', hsn: '73239390', name: 'Stainless Steel Water Bottle, 750 ml', cat: 'drinkware', vendor: 'V-103', unit: 'pcs', moq: 50, step: 25, insta: false, std: 72, stock: 3100, certs: ['REACH'], tiers: tiers(279, 'pcs', [50, 250, 1000]), desc: 'Single-wall steel bottle with engraved logo.', specs: { Capacity: '750 ml', Material: 'Stainless steel', Print: 'Laser engraving' } },
+  { id: 'P-3005', sku: 'FR-HD-A5', hsn: '48201010', name: 'Hardbound Corporate Diary, A5', cat: 'diaries', vendor: 'V-106', unit: 'pcs', moq: 100, step: 50, insta: false, std: 72, stock: 5400, certs: ['FSC'], tiers: tiers(175, 'pcs', [100, 500, 2000]), desc: 'Dated A5 diary with foil-stamped cover.', specs: { Size: 'A5', Pages: '192', Binding: 'Hardbound' } },
+  { id: 'P-3006', sku: 'RX-DC-2027', hsn: '49100010', name: 'Desk Calendar 2027, 12 Leaves', cat: 'diaries', vendor: 'V-107', unit: 'pcs', moq: 100, step: 50, insta: true, std: 72, stock: 7000, hubStock: 1400, certs: ['FSC'], tiers: tiers(98, 'pcs', [100, 500, 2000]), desc: 'Wiro-bound desk calendar with your branding.', specs: { Size: '8 × 6 in', Pages: '12', Binding: 'Wiro' } },
+  { id: 'P-3007', sku: 'AP-SD-36', hsn: '49111090', name: 'Roll-up Standee, 3 × 6 ft', cat: 'signage', vendor: 'V-104', unit: 'pcs', moq: 5, step: 1, insta: false, std: 72, stock: 140, certs: [], tiers: tiers(1150, 'pcs', [5, 25, 100]), desc: 'Aluminium roll-up standee with printed graphic.', specs: { Size: '3 × 6 ft', Material: 'Star flex' } },
+  { id: 'P-3008', sku: 'TTS-TR-08', hsn: '70139900', name: 'Acrylic Trophy, 8 in, Laser Engraved', cat: 'awards', vendor: 'V-102', unit: 'pcs', moq: 10, step: 5, insta: false, std: 72, stock: 620, certs: [], tiers: tiers(420, 'pcs', [10, 50, 200]), desc: 'Clear acrylic award engraved with name and logo.', specs: { Size: '8 in', Material: 'Clear acrylic' } },
 ];
 
 export const catById = id => CATEGORIES.find(c => c.id === id);
@@ -137,7 +144,7 @@ export const SETTLEMENTS = [
 /* Approver */
 export const REVIEW_QUEUE = [
   { id: 'RV-881', type: 'Product revision', vendor: 'V-101', item: 'P-1001', title: 'Woven Damask Main Label, 50 × 20 mm', age: '2 days', changes: [{ f: 'Base price (₹/pcs)', old: '2.42', new: '2.29' }, { f: 'Wash fastness', old: 'Grade 4', new: 'Grade 4–5' }] },
-  { id: 'RV-879', type: 'New listing', vendor: 'V-107', item: null, title: 'Satin Ribbon, 10 mm, Double-face', age: '1 day', changes: [] },
+  { id: 'RV-879', type: 'New listing', vendor: 'V-107', item: null, title: 'Satin Gift Ribbon, 10 mm', age: '1 day', changes: [] },
   { id: 'RV-877', type: 'KYC document', vendor: 'V-107', item: null, title: 'GST registration certificate', age: '6 hours', changes: [] },
   { id: 'RV-874', type: 'KYC document', vendor: 'V-101', item: null, title: 'FSC chain-of-custody (resubmitted)', age: '3 hours', changes: [] },
   { id: 'RV-870', type: 'Discount request', vendor: 'V-104', item: 'P-2004', title: '10% off poly bags, 1–15 Dec', age: '4 hours', changes: [{ f: 'Discount', old: '—', new: '10% · vendor-funded' }] },
@@ -146,7 +153,7 @@ export const REVIEW_QUEUE = [
 export const DECISIONS = [
   { id: 'RV-866', title: 'Kraft Paper Hang Tag — price revision', vendor: 'V-101', decision: 'Approved', by: 'approver@trimnova.in', at: '30 Nov, 17:20', version: 'v4', comment: 'Tier prices consistent with MOQ change.' },
   { id: 'RV-861', title: 'REACH declaration', vendor: 'V-101', decision: 'Rejected', by: 'approver@trimnova.in', at: '29 Nov, 11:02', version: 'doc v2', comment: 'Expired March 2026.' },
-  { id: 'RV-858', title: 'Hook & Loop Tape — new listing', vendor: 'V-107', decision: 'On Hold', by: 'approver@trimnova.in', at: '28 Nov, 15:44', version: 'v1', comment: 'Add product photos from 2 angles.' },
+  { id: 'RV-858', title: 'Printed Ball Pen — new listing', vendor: 'V-107', decision: 'On Hold', by: 'approver@trimnova.in', at: '28 Nov, 15:44', version: 'v1', comment: 'Add product photos from 2 angles.' },
   { id: 'RV-850', title: 'PAN card', vendor: 'V-107', decision: 'Approved', by: 'approver@trimnova.in', at: '27 Nov, 10:15', version: 'doc v1', comment: 'Matches registration.' },
 ];
 
@@ -162,7 +169,7 @@ export const ESCALATIONS = [
 export const COUPONS = [
   { code: 'WINTER10', desc: '10% off poly bags · vendor-funded', vendor: 'AccessoryPlus', valid: '1–15 Dec', status: 'Pending approval' },
   { code: 'LABELS500', desc: '₹500 off orders above ₹20,000 · platform-funded', vendor: 'All', valid: '20 Nov – 31 Dec', status: 'Active' },
-  { code: 'ZIP5', desc: '5% off zippers · vendor-funded', vendor: 'ZipKing International', valid: 'Expired 15 Nov', status: 'Expired' },
+  { code: 'POUCH5', desc: '5% off pouches · vendor-funded', vendor: 'ZipKing International', valid: 'Expired 15 Nov', status: 'Expired' },
 ];
 
 export const STAFF = [
@@ -181,7 +188,7 @@ export const WAREHOUSES = [
 ];
 
 export const AUDIT = [
-  { at: '1 Dec 14:02', actor: 'ROOT-01 (Admin)', action: 'Commission changed', detail: 'Woven & Printed Labels 7% → 8% · effective 1 Dec', reason: 'Quarterly policy review' },
+  { at: '1 Dec 14:02', actor: 'ROOT-01 (Admin)', action: 'Commission changed', detail: 'Labels 7% → 8% · effective 1 Dec', reason: 'Quarterly policy review' },
   { at: '1 Dec 11:40', actor: 'finance@trimnova.in', action: 'Payout recorded', detail: 'ST-2026-0412 · ₹1,67,517.60 · UTR HDFCN52026112811042', reason: '—' },
   { at: '30 Nov 17:20', actor: 'approver@trimnova.in', action: 'Product approved', detail: 'P-1003 v4', reason: 'Tier prices consistent' },
   { at: '30 Nov 09:12', actor: 'ROOT-01 (Admin)', action: 'Vendor frozen', detail: 'V-105 AuraFastener Industries', reason: '14 distinct-order complaints' },
@@ -211,9 +218,9 @@ export const INVOICES = [
 ];
 
 export const INBOUND = [
-  { id: 'IN-552', vendor: 'V-101', hub: 'WH-BHW', items: 'Damask main label × 40,000 · Knitted elastic × 6,000 m', status: 'Requested', eta: '3 Dec' },
+  { id: 'IN-552', vendor: 'V-101', hub: 'WH-BHW', items: 'Damask main label × 40,000 · Kraft carry bag × 6,000', status: 'Requested', eta: '3 Dec' },
   { id: 'IN-549', vendor: 'V-104', hub: 'WH-BHW', items: 'LDPE poly bag 12×16 × 60,000', status: 'In transit', eta: '2 Dec' },
-  { id: 'IN-545', vendor: 'V-103', hub: 'WH-OKH', items: '#5 metal zipper × 5,000', status: 'Received · discrepancy', eta: '29 Nov', diff: 'Counted 4,820 of 5,000 (−180)' },
+  { id: 'IN-545', vendor: 'V-103', hub: 'WH-OKH', items: 'Cotton drawstring pouch × 5,000', status: 'Received · discrepancy', eta: '29 Nov', diff: 'Counted 4,820 of 5,000 (−180)' },
 ];
 
 export const INVENTORY = [
@@ -226,7 +233,7 @@ export const INVENTORY = [
 export const INSTA_ORDERS = [
   { id: 'TN-24-118320-A', hub: 'WH-BHW', customer: 'Raymond Garments · 4.2 km', items: 'Damask main label × 5,000', stage: 'Pick', due: '16:40', cod: false },
   { id: 'TN-24-118318-A', hub: 'WH-BHW', customer: 'Welspun · 5.1 km', items: 'LDPE poly bag × 4,000', stage: 'Pack', due: '15:55', cod: true },
-  { id: 'TN-24-118309-A', hub: 'WH-BHW', customer: 'Arvind · 3.8 km', items: 'Knitted elastic × 1,000 m', stage: 'Handover', due: '14:30', cod: false },
+  { id: 'TN-24-118309-A', hub: 'WH-BHW', customer: 'Arvind · 3.8 km', items: 'Kraft carry bag × 1,000', stage: 'Handover', due: '14:30', cod: false },
   { id: 'TN-24-118301-A', hub: 'WH-PNY', customer: 'Page Industries · 2.9 km', items: 'Damask main label × 2,000', stage: 'Out for delivery', due: '13:10', cod: true },
 ];
 

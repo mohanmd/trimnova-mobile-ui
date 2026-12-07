@@ -53,7 +53,7 @@ export function ApproverReview() {
       {r.type === 'New listing' && (
         <Card title="Listing">
           <div className="row">{[1, 2].map(i => <div key={i} className="thumb" style={{ width: 90, height: 90 }}><Image size={22} /></div>)}</div>
-          <KV rows={[['Category', 'Elastic & Webbing'], ['Base price', '₹4.20 / m'], ['Customer price', '₹4.49 / m'], ['MOQ', '500 m'], ['Required attributes', 'All filled']]} />
+          <KV rows={[['Category', 'Packaging'], ['Base price', '₹4.20 / pc'], ['Customer price', '₹4.41 / pc'], ['MOQ', '500 pcs'], ['Required attributes', 'All filled']]} />
         </Card>
       )}
       {r.changes.length > 0 && (

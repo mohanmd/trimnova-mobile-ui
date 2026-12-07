@@ -1,6 +1,7 @@
 import { createContext, useContext, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Menu, Bell, X, ShieldCheck, Zap, Info, AlertTriangle, CheckCircle2, XCircle, Package, Minus, Plus } from 'lucide-react';
+import { ArrowLeft, Menu, Bell, X, ShieldCheck, Zap, Info, AlertTriangle, CheckCircle2, XCircle, Package, Minus, Plus, ArrowUpRight, Star } from 'lucide-react';
+import { CAT_ICON } from './icons';
 import { catById, vendorById, inr, num } from './data';
 
 /* Layout context: lets a screen open the drawer and know if a tab bar is shown */
@@ -17,19 +18,19 @@ export const Badge = ({ tone, children, icon: Icon }) => (
 );
 export const Status = ({ s }) => <Badge tone={STATUS_TONE[s] || ''}>{s}</Badge>;
 
-export function Screen({ title, back, brand, actions, children, search, cta, noPad, bell }) {
+export function Screen({ title, back, brand, lead, actions, children, search, cta, noPad, bell }) {
   const nav = useNavigate();
   const { openDrawer, hasTabs } = useContext(LayoutCtx);
   const cls = ['content', hasTabs ? 'with-tabs' : '', cta ? 'with-cta' : ''].join(' ');
   return (
     <>
       <header className="topbar">
-        {back ? (
+        {lead ? lead : back ? (
           <button className="icon-btn" aria-label="Back" onClick={() => (typeof back === 'string' ? nav(back) : nav(-1))}><ArrowLeft size={20} /></button>
         ) : (
           <button className="icon-btn" aria-label="Menu" onClick={openDrawer}><Menu size={20} /></button>
         )}
-        {brand ? <div className="brand">Trim<span>Nova</span></div> : <div className="title">{title}</div>}
+        {!lead && (brand ? <div className="brand">Trim<span>Nova</span></div> : <div className="title">{title}</div>)}
         {brand && <div className="spacer" />}
         {actions}
         {bell && <Link to={bell} className="icon-btn" aria-label="Notifications"><Bell size={19} /><span className="dot">3</span></Link>}
@@ -43,8 +44,8 @@ export function Screen({ title, back, brand, actions, children, search, cta, noP
   );
 }
 
-export const SectionHead = ({ title, to, link = 'View all' }) => (
-  <div className="section-head"><h2>{title}</h2>{to && <Link to={to}>{link}</Link>}</div>
+export const SectionHead = ({ title, eyebrow, to, link = 'View all' }) => (
+  <div className="section-head"><div>{eyebrow && <div className="eyebrow">{eyebrow}</div>}<h2>{title}</h2></div>{to && <Link to={to}>{link}</Link>}</div>
 );
 
 export const Card = ({ title, right, children, className = '', ...rest }) => (
@@ -118,24 +119,28 @@ export const Empty = ({ icon: Icon = Package, title, children }) => (
   <div className="empty"><div className="ic"><Icon size={24} /></div><h3>{title}</h3><div className="small">{children}</div></div>
 );
 
-export const Thumb = ({ p, size = 92, font = 11 }) => (
-  <div className="thumb" style={{ width: size, height: size, fontSize: font }}>{p.name.split(',')[0]}</div>
-);
+export const Thumb = ({ p, size = 92 }) => {
+  const cls = catById(p.cat).cls;
+  const Icon = CAT_ICON[p.cat];
+  return <div className={`thumb tint-${cls}`} style={{ width: size, height: size }} aria-hidden="true"><Icon size={Math.round(size * 0.4)} strokeWidth={1.5} /></div>;
+};
 
 export const ProductCard = ({ p }) => {
   const v = vendorById(p.vendor);
-  const c = catById(p.cat);
+  const cls = catById(p.cat).cls;
+  const Icon = CAT_ICON[p.cat];
   return (
-    <Link to={`/product/${p.id}`} className="pcard">
-      <Thumb p={p} />
-      <div className="grow">
-        <div className="row between"><span className="cat ellipsis">{c.name}</span>{p.insta && <Badge tone="insta" icon={Zap}>Insta</Badge>}</div>
+    <Link to={`/product/${p.id}`} className="gcard">
+      <div className={`art tint-${cls}`}>
+        {p.insta && <Badge tone="insta" icon={Zap}>Insta</Badge>}
+        <Icon size={54} strokeWidth={1.1} aria-hidden="true" />
+        <span className="go" aria-hidden="true"><ArrowUpRight size={17} /></span>
+      </div>
+      <div className="body">
         <div className="name">{p.name}</div>
-        <div className="small muted ellipsis">{v.name}</div>
-        <div className="row between" style={{ marginTop: 6 }}>
-          <span className="price">{inr(p.tiers[0].price)} <small>/{p.unit}</small></span>
-          <span className="xs muted">MOQ {num(p.moq)}</span>
-        </div>
+        <div className="row xs muted meta"><Star size={12} fill="#f5a524" color="#f5a524" aria-label="Seller rating" />{v.rating}<span className="ellipsis">· {v.name}</span></div>
+        <span className="price">{inr(p.tiers[0].price)} <small>/{p.unit}</small></span>
+        <span className="xs muted">Min. qty {num(p.moq)}</span>
         {p.stock === 0 ? <Badge tone="red">Out of stock</Badge> : p.stock < 10000 ? <Badge tone="amber">Low stock</Badge> : null}
       </div>
     </Link>

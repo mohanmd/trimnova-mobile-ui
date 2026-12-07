@@ -77,7 +77,7 @@ export function Register() {
     return (
       <main className="content" style={{ background: '#fff' }}>
         <div className="page" style={{ paddingTop: 60, alignItems: 'center', textAlign: 'center' }}>
-          <CheckCircle2 size={56} color="var(--teal-700)" />
+          <CheckCircle2 size={56} color="var(--brand-700)" />
           <h1>{type === 'Vendor' ? 'Registration received' : 'Account created'}</h1>
           <p className="lead">{type === 'Vendor'
             ? 'Registration is free. We will email you an invitation to upload PAN, GST, bank and certificate documents. Your portal opens after the Approver verifies them and an Admin activates your account.'
@@ -93,7 +93,7 @@ export function Register() {
       <div className="auth-top">
         <button className="icon-btn" aria-label="Back" onClick={() => nav('/login')} style={{ marginBottom: 14 }}><ArrowLeft size={20} /></button>
         <div className="brand">Create account</div>
-        <p>{type === 'Vendor' ? 'Sell trims to verified garment manufacturers across India.' : 'Buy trims from verified Indian manufacturers with GST invoices per supplier.'}</p>
+        <p>{type === 'Vendor' ? 'Sell print, packaging and merchandise to businesses across India.' : 'Buy print, packaging and merchandise from verified Indian manufacturers with GST invoices per supplier.'}</p>
       </div>
       <div className="page">
         <Seg value={type} onChange={setType} options={['Buyer', 'Vendor']} />
@@ -102,7 +102,7 @@ export function Register() {
         <Field label="Contact person"><input className="input" placeholder="Full name" /></Field>
         <Field label="Mobile number" hint="We will send an OTP to verify this number"><input className="input" inputMode="tel" placeholder="+91" /></Field>
         <Field label="Work email"><input className="input" type="email" placeholder="name@company.in" /></Field>
-        {type === 'Vendor' && <Field label="Main product categories"><select className="select"><option>Woven & Printed Labels</option><option>Sewing Threads</option><option>Zippers & Sliders</option><option>Buttons & Studs</option></select></Field>}
+        {type === 'Vendor' && <Field label="Main product categories"><select className="select"><option>Labels</option><option>Tags</option><option>Packaging</option><option>Bags</option><option>Apparel</option><option>Drinkware</option><option>Calendars & Diaries</option><option>Stationery & Stamps</option></select></Field>}
         <label className="check"><input type="checkbox" defaultChecked /> <span>I agree to the Terms of Use and Privacy Policy, and consent to verification of my business details.</span></label>
         <button className="btn primary block" onClick={() => setDone(true)}>{type === 'Vendor' ? 'Submit registration' : 'Verify mobile & create account'}</button>
       </div>

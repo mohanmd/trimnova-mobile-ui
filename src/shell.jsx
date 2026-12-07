@@ -143,7 +143,7 @@ export function RoleLayout({ role }) {
           {cfg.tabs.map(t => (
             <NavLink key={t.to} to={t.to} end={t.end}>
               <t.icon size={21} />
-              {t.label}
+              <span className="label">{t.label}</span>
               {t.badge === 'cart' ? (cart.length > 0 && <span className="badge-dot">{cart.length}</span>) : t.badge && <span className="badge-dot">{t.badge}</span>}
             </NavLink>
           ))}
@@ -154,7 +154,7 @@ export function RoleLayout({ role }) {
           <div className="scrim" onClick={() => setDrawer(false)} />
           <aside className="drawer" aria-label="Menu">
             <div className="drawer-head">
-              <div className="row between"><span className="brand" style={{ fontFamily: 'var(--font-head)', fontWeight: 700, fontSize: 18 }}>Trim<span style={{ color: 'var(--mint)' }}>Nova</span></span><span className="role-chip">{r.label}</span></div>
+              <div className="row between"><span className="brand" style={{ fontFamily: 'var(--font-head)', fontWeight: 700, fontSize: 18 }}>Trim<span style={{ color: 'var(--accent)' }}>Nova</span></span><span className="role-chip">{r.label}</span></div>
               <div className="who">{r.who}</div>
               <div className="sub">{r.sub}</div>
             </div>
