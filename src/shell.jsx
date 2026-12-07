@@ -43,15 +43,15 @@ const NAV = {
   },
   approver: {
     tabs: [
-      { to: '/approver', label: 'Queue', icon: Inbox, end: true, badge: '5' },
+      { to: '/approver', label: 'Queue', icon: Inbox, end: true, badge: 'reviews' },
       { to: '/approver/history', label: 'History', icon: History },
     ],
-    groups: [{ name: 'Approver', items: [{ to: '/approver', label: 'Review queue', icon: Inbox, end: true, count: 5 }, { to: '/approver/history', label: 'Decision history', icon: History }] }],
+    groups: [{ name: 'Approver', items: [{ to: '/approver', label: 'Review queue', icon: Inbox, end: true, count: 'reviews' }, { to: '/approver/history', label: 'Decision history', icon: History }] }],
   },
   admin: {
     tabs: [
       { to: '/admin', label: 'Home', icon: Gauge, end: true },
-      { to: '/admin/escalations', label: 'Escalations', icon: AlertOctagon, badge: '5' },
+      { to: '/admin/escalations', label: 'Escalations', icon: AlertOctagon, badge: '4' },
       { to: '/admin/vendors', label: 'Vendors', icon: Users },
       { to: '/admin/settlements', label: 'Payouts', icon: Landmark },
       { to: '/admin/config', label: 'Config', icon: Settings },
@@ -59,7 +59,7 @@ const NAV = {
     groups: [
       { name: 'Admin', items: [
         { to: '/admin', label: 'Dashboard', icon: Gauge, end: true },
-        { to: '/admin/escalations', label: 'Escalations', icon: AlertOctagon, count: 5 },
+        { to: '/admin/escalations', label: 'Escalations', icon: AlertOctagon, count: 4 },
         { to: '/admin/margin', label: 'Categories & commission', icon: Percent },
         { to: '/admin/coupons', label: 'Coupons & discounts', icon: Ticket },
         { to: '/admin/subscriptions', label: 'Subscriptions & spotlight', icon: Crown },
@@ -127,13 +127,14 @@ const NAV = {
 
 export function RoleLayout({ role }) {
   const [drawer, setDrawer] = useState(false);
-  const { cart, setRole } = useStore();
+  const { cart, setRole, pendingReviews } = useStore();
+  const live = { cart: cart.length, reviews: pendingReviews.length };
   const nav = useNavigate();
   const loc = useLocation();
   const cfg = NAV[role];
   const r = ROLES[role];
   // Hide tab bar on deep, task-focused screens (checkout, editors, detail pages with their own action bar)
-  const hideTabs = /^\/(checkout|order-confirmation|product\/|cases\/new|vendor\/catalog\/new|vendor\/catalog\/.+\/edit)/.test(loc.pathname);
+  const hideTabs = /^\/(checkout|order-confirmation|product\/|cases\/new|vendor\/catalog\/new|vendor\/catalog\/.+\/edit|approver\/review\/)/.test(loc.pathname);
 
   return (
     <LayoutCtx.Provider value={{ openDrawer: () => setDrawer(true), hasTabs: !hideTabs }}>
@@ -144,7 +145,7 @@ export function RoleLayout({ role }) {
             <NavLink key={t.to} to={t.to} end={t.end}>
               <t.icon size={21} />
               <span className="label">{t.label}</span>
-              {t.badge === 'cart' ? (cart.length > 0 && <span className="badge-dot">{cart.length}</span>) : t.badge && <span className="badge-dot">{t.badge}</span>}
+              {t.badge in live ? (live[t.badge] > 0 && <span className="badge-dot">{live[t.badge]}</span>) : t.badge && <span className="badge-dot">{t.badge}</span>}
             </NavLink>
           ))}
         </nav>
@@ -164,7 +165,7 @@ export function RoleLayout({ role }) {
                   <div className="group">{g.name}</div>
                   {g.items.map(i => (
                     <NavLink key={i.to} to={i.to} end={i.end} className={i.sub ? 'sub' : ''}>
-                      <i.icon size={18} />{i.label}{i.count && <span className="count">{i.count}</span>}
+                      <i.icon size={18} />{i.label}{i.count && <span className="count">{live[i.count] ?? i.count}</span>}
                     </NavLink>
                   ))}
                 </div>

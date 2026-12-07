@@ -45,7 +45,6 @@ export function AdminEscalations() {
         {e && <>
           <div className="mono small">{e.ref}</div>
           <p className="small">{e.detail}</p>
-          {e.kind === 'Partial acceptance request' && <Notice tone="warn">Partial acceptance is an open business decision. Nothing is changed automatically — Admin, Support and the customer must agree.</Notice>}
           <Field label="Decision"><select className="select"><option>Approve</option><option>Reject</option>{e.kind === 'Freeze request' && <option>Freeze account</option>}</select></Field>
           <Field label="Reason (required, saved in audit log)"><textarea className="textarea" /></Field>
         </>}
@@ -208,7 +207,6 @@ export function AdminConfig() {
       </Card>
       <Card title="Orders & stock">
         <div className="stack lg">
-          <Field label="Vendor partial acceptance"><select className="select"><option>Not allowed (pending decision)</option><option>Allowed with customer consent</option></select></Field>
           <Field label="Low-stock threshold (units)"><input className="input" inputMode="numeric" defaultValue="10000" /></Field>
           <Field label="COD eligibility"><select className="select"><option>Per product & quantity</option></select></Field>
         </div>

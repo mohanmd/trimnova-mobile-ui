@@ -54,6 +54,6 @@ src/
 
 ## Notes for the backend team
 
-- Open business decisions (partial acceptance, refund SLA, return pickup cost, subscription prices, vendor flag window) are shown as unset settings, not hard-coded rules.
+- Open business decisions (refund SLA, return pickup cost, subscription prices, vendor flag window) are shown as unset settings, not hard-coded rules.
 - Prices shown to buyers = vendor base price + category commission (pre-tax). GST is added per category rate at checkout.
 - The demo role picker on the login screen must be removed in production; the role comes from the authenticated account.

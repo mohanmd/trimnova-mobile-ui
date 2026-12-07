@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import {
   CLASSIFICATIONS, CATEGORIES, CERTS, PRODUCTS, ORDERS, CASES, CASE_STEPS, ADDRESSES, NOTIFICATIONS,
-  catById, vendorById, productById, productImage, priceFor, inr, num,
+  catById, vendorById, productById, productGallery, priceFor, inr, num,
 } from '../data';
 import { CAT_ICON } from '../icons';
 import { useStore, ROLES } from '../store';
@@ -171,6 +171,10 @@ export function Product() {
   const [qty, setQty] = useState(p.moq);
   const [route, setRoute] = useState('Standard');
   const [addr, setAddr] = useState('A1');
+  const [shot, setShot] = useState({ id: p.id, i: 0 });
+  const slides = productGallery(p);
+  const cur = slides[shot.id === p.id ? shot.i : 0];
+  const slideStyle = s => (s.zoom ? { transform: `scale(${s.zoom})`, transformOrigin: s.origin } : undefined);
   const unit = priceFor(p, qty);
   const sub = unit * qty;
   const gst = sub * c.gst / 100;
@@ -188,7 +192,16 @@ export function Product() {
         <button className="btn primary" disabled={!!qtyError || oos} onClick={() => { addToCart(p.id, qty, route); notify('Added to cart'); nav('/cart'); }}><ShoppingCart size={17} />Add to cart</button>
       </>
     }>
-      <div className={`thumb gallery tint-${c.cls}`}>{p.insta && <Badge tone="insta" icon={Zap}>TrimInsta Available</Badge>}{productImage(p) ? <img src={productImage(p)} alt={p.name} /> : <HeroIcon size={120} strokeWidth={0.9} aria-hidden="true" />}</div>
+      <div className={`thumb gallery tint-${c.cls}`}>{p.insta && <Badge tone="insta" icon={Zap}>TrimInsta Available</Badge>}{cur ? <img src={cur.src} alt={p.name} style={slideStyle(cur)} /> : <HeroIcon size={120} strokeWidth={0.9} aria-hidden="true" />}</div>
+      {slides.length > 1 && (
+        <div className="gthumbs" role="tablist" aria-label="Product images">
+          {slides.map((s, i) => (
+            <button key={i} type="button" role="tab" aria-selected={cur === s} aria-label={`${s.label} ${i + 1}`} className={`gthumb ${cur === s ? 'on' : ''}`} onClick={() => setShot({ id: p.id, i })}>
+              <img src={s.src} alt="" style={slideStyle(s)} />
+            </button>
+          ))}
+        </div>
+      )}
       <div className="stack">
         <div className="small muted">SKU <span className="mono bold">{p.sku}</span> · HSN <span className="mono bold">{p.hsn}</span></div>
         <h1>{p.name}</h1>

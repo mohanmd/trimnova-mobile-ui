@@ -273,7 +273,7 @@ export function VendorOrders() {
               {mode === 'reject' && (
                 <>
                   <Field label="Reason (shared with customer and Admin)"><select className="select"><option>Out of stock</option><option>Cannot meet dispatch date</option><option>Specification not possible</option></select></Field>
-                  <Notice tone="warn">Rejecting refunds the customer automatically. Partial acceptance is not allowed yet — reject the whole sub-order or ask Admin.</Notice>
+                  <Notice tone="warn">Rejecting refunds the customer automatically and cancels the whole sub-order.</Notice>
                 </>
               )}
               {open.status === 'Accepted' && mode !== 'handover' && <Notice tone="info"><Truck size={14} /> Courier assigned by TrimNova: Delhivery · pickup window today 3–6 PM.</Notice>}

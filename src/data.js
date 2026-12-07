@@ -63,9 +63,21 @@ export const PRODUCTS = [
   { id: 'P-3008', sku: 'TTS-TR-08', hsn: '70139900', name: 'Acrylic Trophy, 8 in, Laser Engraved', cat: 'awards', vendor: 'V-102', unit: 'pcs', moq: 10, step: 5, insta: false, std: 72, stock: 620, certs: [], tiers: tiers(420, 'pcs', [10, 50, 200]), desc: 'Clear acrylic award engraved with name and logo.', specs: { Size: '8 in', Material: 'Clear acrylic' } },
 ];
 
-// Sample product images (one illustration per category). Replace with real photos / API URLs later.
-const PRODUCT_IMAGES = import.meta.glob('./assets/products/*.svg', { eager: true, import: 'default' });
-export const productImage = p => PRODUCT_IMAGES[`./assets/products/${p.cat}.svg`];
+// Sample product images, one per category: a photo (.jpg) where we have one, else an illustration (.svg).
+// Replace with real photos / API URLs later.
+const PRODUCT_IMAGES = import.meta.glob('./assets/products/*.{jpg,svg}', { eager: true, import: 'default' });
+export const productImage = p => PRODUCT_IMAGES[`./assets/products/${p.cat}.jpg`] || PRODUCT_IMAGES[`./assets/products/${p.cat}.svg`];
+
+// Gallery slides for the product page: every image we have for the category, then zoomed detail
+// views of the first one so there are always 3 thumbnails. Replace with real per-product photos later.
+const DETAIL_VIEWS = ['30% 35%', '70% 65%'];
+export const productGallery = p => {
+  const srcs = ['jpg', 'svg'].map(ext => PRODUCT_IMAGES[`./assets/products/${p.cat}.${ext}`]).filter(Boolean);
+  if (!srcs.length) return [];
+  const slides = srcs.map(src => ({ src, label: 'Product view' }));
+  DETAIL_VIEWS.forEach(origin => slides.length < 3 && slides.push({ src: srcs[0], origin, zoom: 1.9, label: 'Close-up' }));
+  return slides;
+};
 
 export const catById = id => CATEGORIES.find(c => c.id === id);
 export const vendorById = id => VENDORS.find(v => v.id === id);
@@ -145,25 +157,8 @@ export const SETTLEMENTS = [
   { id: 'ST-2026-0398', orders: 2, gross: 21500, commission: 1590, tcs: 99.5, fees: 410, net: 19400.5, status: 'Pending', note: 'Transfer failed · beneficiary bank timeout', utr: null, date: null },
 ];
 
-/* Approver */
-export const REVIEW_QUEUE = [
-  { id: 'RV-881', type: 'Product revision', vendor: 'V-101', item: 'P-1001', title: 'Woven Damask Main Label, 50 × 20 mm', age: '2 days', changes: [{ f: 'Base price (₹/pcs)', old: '2.42', new: '2.29' }, { f: 'Wash fastness', old: 'Grade 4', new: 'Grade 4–5' }] },
-  { id: 'RV-879', type: 'New listing', vendor: 'V-107', item: null, title: 'Satin Gift Ribbon, 10 mm', age: '1 day', changes: [] },
-  { id: 'RV-877', type: 'KYC document', vendor: 'V-107', item: null, title: 'GST registration certificate', age: '6 hours', changes: [] },
-  { id: 'RV-874', type: 'KYC document', vendor: 'V-101', item: null, title: 'FSC chain-of-custody (resubmitted)', age: '3 hours', changes: [] },
-  { id: 'RV-870', type: 'Discount request', vendor: 'V-104', item: 'P-2004', title: '10% off poly bags, 1–15 Dec', age: '4 hours', changes: [{ f: 'Discount', old: '—', new: '10% · vendor-funded' }] },
-];
-
-export const DECISIONS = [
-  { id: 'RV-866', title: 'Kraft Paper Hang Tag — price revision', vendor: 'V-101', decision: 'Approved', by: 'approver@trimnova.in', at: '30 Nov, 17:20', version: 'v4', comment: 'Tier prices consistent with MOQ change.' },
-  { id: 'RV-861', title: 'REACH declaration', vendor: 'V-101', decision: 'Rejected', by: 'approver@trimnova.in', at: '29 Nov, 11:02', version: 'doc v2', comment: 'Expired March 2026.' },
-  { id: 'RV-858', title: 'Printed Ball Pen — new listing', vendor: 'V-107', decision: 'On Hold', by: 'approver@trimnova.in', at: '28 Nov, 15:44', version: 'v1', comment: 'Add product photos from 2 angles.' },
-  { id: 'RV-850', title: 'PAN card', vendor: 'V-107', decision: 'Approved', by: 'approver@trimnova.in', at: '27 Nov, 10:15', version: 'doc v1', comment: 'Matches registration.' },
-];
-
 /* Admin / finance / warehouse / support */
 export const ESCALATIONS = [
-  { id: 'ES-301', kind: 'Partial acceptance request', ref: 'TN-24-118290-A', detail: 'Vendor can supply 6,000 of 10,000 care labels. Policy not yet decided — needs Admin and customer agreement.', tone: 'amber' },
   { id: 'ES-299', kind: 'Vendor rejection after payment', ref: 'TN-24-117402-A', detail: 'AuraFastener rejected (stock-out). Auto-refund ₹9,214.50 succeeded.', tone: 'blue' },
   { id: 'ES-297', kind: 'Freeze request', ref: 'V-103 ZipKing International', detail: 'Complaints on 11 distinct orders (threshold >10). Support evidence attached.', tone: 'red' },
   { id: 'ES-295', kind: 'COD shortfall', ref: 'Delhivery remittance 26 Nov', detail: '₹12,400 COD not yet remitted for 3 delivered orders. Vendor payouts blocked.', tone: 'red' },
